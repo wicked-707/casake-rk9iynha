@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-forest: #1b4332;
+    --color-terra: #c1440e;
+    --color-cream: #f5edd8;
+    --color-warm: #8b5e3c;
+    --color-text: #1a1a18;
+    --color-muted: #6b6b5e;
+    --color-border: #e2d9c8;
+    --navbar-height: 64px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: #fefcf7;
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-forest-500 text-cream-100 font-body font-medium px-5 py-2.5 rounded-xl
+           hover:bg-forest-600 active:scale-95 transition-all duration-150 inline-flex items-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply bg-cream-200 text-forest-500 font-body font-medium px-5 py-2.5 rounded-xl
+           border border-cream-400 hover:bg-cream-300 active:scale-95 transition-all duration-150 inline-flex items-center gap-2;
+  }
+
+  .btn-terra {
+    @apply bg-terra-500 text-white font-body font-medium px-5 py-2.5 rounded-xl
+           hover:bg-terra-600 active:scale-95 transition-all duration-150 inline-flex items-center gap-2;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl border border-cream-300 shadow-warm-sm hover:shadow-warm-md transition-shadow duration-200;
+  }
+
+  .badge {
+    @apply text-xs font-medium px-2.5 py-1 rounded-full;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-cream-400 bg-white font-body text-sm
+           focus:outline-none focus:ring-2 focus:ring-forest-400 focus:border-transparent
+           placeholder:text-warm-400 transition-all duration-150;
+  }
+
+  .section-title {
+    @apply font-display text-2xl md:text-3xl text-forest-600 leading-tight;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* Leaflet map overrides */
+.leaflet-container {
+  font-family: 'DM Sans', sans-serif;
+  border-radius: 1rem;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(27, 67, 50, 0.16);
+}
+
+/* Page transition */
+.page-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.15s ease-out;
+}
+.animate-scale-in {
+  animation: scale-in 0.2s ease-out;
+}
+.animate-slide-up {
+  animation: slide-up 0.25s ease-out;
+}
